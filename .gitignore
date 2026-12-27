@@ -13,6 +13,5 @@ node_modules/
 dist/
 output/
 .agents/
-!font/OFL.txt
 .env*
 .data/

@@ -13,6 +13,9 @@ const LOKAL = path.resolve(process.env.DATA_LOKAL || '.data');
 const AWALAN = 'data/testi-';
 const SIMPAN_VERSI = 5;
 
+// Yang terakhir diupload paling depan
+export const urut = (a, b) => (a.dibuat < b.dibuat ? 1 : a.dibuat > b.dibuat ? -1 : 0);
+
 export const siap = () => !ONLINE || !!(process.env.BLOB_STORE_ID || process.env.BLOB_READ_WRITE_TOKEN);
 
 async function versiOnline() {

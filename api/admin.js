@@ -1,9 +1,8 @@
 // Semua urusan admin testi: /api/admin?aksi=...
 import { randomUUID } from 'node:crypto';
 import { dangerouslyDeleteByTag } from '@vercel/functions';
-import { baca, tulis, simpanFoto, hapusFoto, fotoSah, siap } from './_lib/gudang.js';
+import { baca, tulis, simpanFoto, hapusFoto, fotoSah, siap, urut } from './_lib/gudang.js';
 import { adaPassword, cobaMasuk, cookieKeluar, cookieMasuk, sudahMasuk } from './_lib/masuk.js';
-import { urut } from './testi.js';
 
 const MAKS_FOTO = 4 * 1024 * 1024;
 const MAKS_SEKALI = 200;
@@ -17,20 +16,6 @@ function tipeFoto(b) {
   if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return 'image/jpeg';
   if (s(1, 4) === 'PNG' && b[0] === 0x89) return 'image/png';
   return null;
-}
-
-function rapikan(x) {
-  const teks = String(x.teks ?? '').replace(/\s+/g, ' ').trim();
-  if (teks.length > 160) throw new Tolak(400, 'Keterangan maksimal 160 huruf');
-  const tanggal = String(x.tanggal ?? '');
-  if (tanggal) {
-    const t = new Date(tanggal + 'T00:00:00Z');
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(tanggal) || Number.isNaN(+t) || t.toISOString().slice(0, 10) !== tanggal) throw new Tolak(400, 'Tanggalnya gak valid');
-    if (+t > Date.now() + 86400000) throw new Tolak(400, 'Tanggalnya belum kejadian');
-  }
-  const jumlah = Number(x.jumlah);
-  if (!Number.isInteger(jumlah) || jumlah < 0 || jumlah > 99) throw new Tolak(400, 'Jumlah iPhone harus 0 sampai 99');
-  return { teks, tanggal, jumlah };
 }
 
 async function badan(req) {
@@ -66,7 +51,7 @@ const aksi = {
       const uk = (n) => (Number.isInteger(n) && n > 0 && n < 10000 ? n : null);
       if (!uk(x.w) || !uk(x.h)) throw new Tolak(400, 'Ukuran foto gak valid');
       return {
-        id: randomUUID(), foto: x.foto, w: x.w, h: x.h, ...rapikan(x), tampil: true,
+        id: randomUUID(), foto: x.foto, w: x.w, h: x.h, jumlah: 1, tampil: true,
         dibuat: new Date(kini - i).toISOString(), hash: /^[0-9a-f]{16}$/.test(x.hash) ? x.hash : '',
       };
     });
@@ -75,11 +60,12 @@ const aksi = {
   },
 
   async ubah(req) {
-    const x = await badan(req);
+    const { id, tampil } = await badan(req);
+    if (typeof tampil !== 'boolean') throw new Tolak(400, 'Data yang dikirim gak lengkap');
     const daftar = await baca();
-    const t = daftar.find((d) => d.id === x.id);
+    const t = daftar.find((d) => d.id === id);
     if (!t) throw new Tolak(404, 'Testi ini udah gak ada, muat ulang halamannya');
-    Object.assign(t, rapikan({ ...t, ...x }), { tampil: typeof x.tampil === 'boolean' ? x.tampil : t.tampil });
+    t.tampil = tampil;
     await simpan(daftar);
     return json({ item: t });
   },

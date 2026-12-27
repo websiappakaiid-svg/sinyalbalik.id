@@ -5,144 +5,132 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Admin Testi · SinyalBalik.id</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#111518">
+<meta name="theme-color" content="#0b1b3a">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=3">
-<link rel="stylesheet" href="/testi.css">
 <style>
-body{background:var(--bg-2);padding-bottom:120px}
-.wrap{max-width:860px}
-h1{font-size:clamp(26px,7vw,34px);line-height:1.15}
-h2{font-size:22px}
-.palang{background:var(--ink);color:#fff;position:sticky;top:0;z-index:10}
-.palang .wrap{display:flex;align-items:center;gap:18px;min-height:56px}
-.palang b{margin-right:auto}
-.palang a,.palang button{color:#fff;background:none;border:0;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
-.palang a:hover,.palang button:hover{text-decoration:underline;text-underline-offset:4px}
-.kotak{background:#fff;border-radius:18px;padding:22px 18px;margin-top:20px}
-@media(min-width:640px){.kotak{padding:28px}}
-
-.masuk{max-width:420px;margin:12vh auto 0}
-.masuk img{width:84px;height:auto;margin-bottom:10px}
-.masuk p{color:var(--ink-2);margin:6px 0 20px}
-label.lb{display:block;font-weight:700;font-size:14.5px;margin-bottom:5px}
-input[type=password],input[type=text],input[type=search],input[type=date],input[type=number],textarea{width:100%;min-height:48px;padding:10px 12px;border:1.5px solid #8b9891;border-radius:10px;background:#fff;font-size:16px}
-textarea{display:block;resize:vertical;line-height:1.4;min-height:62px}
-input:focus,textarea:focus{outline:3px solid #a9dabc;outline-offset:0;border-color:var(--hijau);border-radius:10px}
-.galat{color:var(--merah);font-weight:600;font-size:15px;min-height:26px;margin:8px 0}
-.sandi{position:relative}
-.sandi input{padding-right:84px}
-.sandi button{position:absolute;right:4px;top:4px;height:40px;padding:0 12px;border:0;background:none;color:var(--hijau);font-weight:700;font-size:14.5px;cursor:pointer}
-
-.angka{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0 clamp(22px,7vw,48px);margin:24px 0 10px;font-size:14.5px;font-weight:600}
-.angka b{display:block;font-size:44px;font-weight:800;letter-spacing:-.04em;line-height:1.1;font-variant-numeric:tabular-nums}
-.angka div:first-child b{color:var(--hijau)}
+:root{--ink:#0f172a;--ink-2:#334155;--ink-3:#526075;--line:#e2e8f0;--bg-2:#f6f8fb;--navy:#0b1b3a;--hijau:#0f7a40;--hijau-tua:#0b5f32;--merah:#b91c1c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg-2);line-height:1.55;font-size:16px;padding-bottom:120px}
+button,input{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px;border-radius:6px}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+h1{font-size:28px;line-height:1.2}
+h2{font-size:21px;line-height:1.25}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 20px;border:0;border-radius:12px;font-weight:700;cursor:pointer}
+.btn[disabled]{opacity:.5;cursor:default}
+.hijau{background:var(--hijau);color:#fff}
+.hijau:hover{background:var(--hijau-tua)}
+.merah{background:var(--merah);color:#fff}
+.putih{background:#fff;border:1.5px solid var(--line)}
+.lebar{width:100%}
+.kecil{min-height:44px;padding:8px 16px;font-size:15px}
+.polos{background:none;border:0;min-height:44px;padding:8px 10px;font-weight:700;font-size:15px;cursor:pointer;color:var(--ink-2)}
 .ket{color:var(--ink-3);font-size:14.5px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.kotak{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 16px;margin-top:18px}
+@media(min-width:640px){.kotak{padding:26px}}
 
-.jatuh{display:grid;place-items:center;text-align:center;gap:4px;border:2px dashed #8b9891;border-radius:14px;padding:30px 16px;margin-top:14px;cursor:pointer;transition:background-color .15s,border-color .15s}
-.jatuh:hover,.jatuh.sini{border-color:var(--hijau);background:var(--hijau-muda)}
-.jatuh:has(input:focus-visible){outline:3px solid var(--oren);outline-offset:3px}
-.jatuh b{font-size:18px}
-.ingat{display:block;margin-top:14px;font-size:14.5px;color:var(--ink-2);background:#fdf1e2;border-radius:10px;padding:11px 14px}
+.masuk{max-width:400px;margin:12vh auto 0}
+.masuk img{width:76px;margin-bottom:10px}
+.masuk label{display:block;font-weight:700;font-size:15px;margin:18px 0 6px}
+.sandi{position:relative}
+.sandi input{width:100%;min-height:50px;padding:10px 84px 10px 14px;border:1.5px solid #94a3b8;border-radius:12px;background:#fff}
+.sandi button{position:absolute;right:4px;top:3px;color:var(--hijau)}
+.galat{color:var(--merah);font-weight:600;font-size:15px;min-height:26px;margin:8px 0}
 
-.sekaligus{border-top:1px solid var(--garis);margin-top:20px;padding-top:18px;display:grid;gap:12px;align-items:end}
-@media(min-width:640px){.sekaligus{grid-template-columns:1fr 170px auto}}
-.sekaligus h3{grid-column:1/-1;margin-bottom:-4px}
+.palang{background:var(--navy);color:#fff;position:sticky;top:0;z-index:10}
+.palang .wrap{display:flex;align-items:center;gap:6px;min-height:56px}
+.palang b{margin-right:auto}
+.palang a,.palang button{color:#fff;text-decoration:none;display:inline-flex;align-items:center}
+.angka{display:flex;flex-wrap:wrap;gap:4px 34px;margin-top:22px;font-size:14.5px;font-weight:600}
+.angka b{display:block;font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+.angka div:first-child b{color:var(--hijau)}
 
-.baris{list-style:none}
-.baris li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:18px 0;border-top:1px solid var(--garis);align-items:start}
-.baris li.umpet .gbr{opacity:.35}
-.gbr{display:block;width:64px;height:120px;border-radius:10px;overflow:hidden;background:#1a2024}
-.gbr img{width:100%;height:100%;object-fit:cover;object-position:top}
-.isi{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:10px 10px}
-.isi input{padding:10px 9px}
-.isi>:first-child,.isi>.aksi,.isi>.cat{grid-column:1/-1}
-@media(min-width:640px){.isi{grid-template-columns:180px 130px 1fr}.baris li{grid-template-columns:84px minmax(0,1fr)}.gbr{width:84px;height:148px}}
-.aksi{display:flex;flex-wrap:wrap;align-items:center;gap:0 4px}
-.aksi .btn{margin-right:8px}
-.aksi .polos{padding:8px}
-.aksi .polos:first-child{margin-left:-8px}
-.kecil{min-height:44px;padding:8px 14px;font-size:14.5px;border-radius:10px}
-.polos{background:none;border:0;min-height:44px;padding:8px 10px;font-weight:700;font-size:14.5px;cursor:pointer;color:var(--ink-2);border-radius:10px}
-.polos:hover{background:var(--bg-2)}
-.polos.merah{color:var(--merah)}
-.btn-merah{background:var(--merah);color:#fff}
-.btn-merah:hover{background:#8f1b12}
-.cek{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;font-size:14.5px;cursor:pointer}
+.jatuh{display:grid;place-items:center;text-align:center;gap:2px;border:2px dashed #94a3b8;border-radius:14px;padding:30px 16px;margin-top:14px;cursor:pointer}
+.jatuh:hover,.jatuh.sini{border-color:var(--hijau);background:#ecfdf3}
+.jatuh:has(input:focus-visible){outline:3px solid #1d4ed8;outline-offset:3px}
+.jatuh b{font-size:19px}
+.ingat{margin-top:12px;font-size:14.5px;color:var(--ink-2);background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:10px 12px}
+
+.foto{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+@media(min-width:640px){.foto{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.foto li{min-width:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.foto li:has(input:checked){outline:3px solid var(--hijau)}
+.foto .gbr{display:block;position:relative;aspect-ratio:9/14;background:var(--bg-2);cursor:pointer}
+.foto .gbr img{width:100%;height:100%;object-fit:cover;object-position:top}
+.foto .gbr input{position:absolute;top:8px;left:8px;width:24px;height:24px;accent-color:var(--hijau)}
+.foto .umpet .gbr img{opacity:.3}
+.foto .cat{padding:8px 10px 0;font-size:13.5px;font-weight:600;color:var(--ink-3);line-height:1.35}
+.foto .cat.bad{color:var(--merah)}
+.foto .aksi{display:flex;justify-content:space-between}
+.foto .hapus{color:var(--merah)}
+.atas{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px}
+.cek{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;font-size:15px;cursor:pointer}
 .cek input{width:20px;height:20px;accent-color:var(--hijau)}
-.cat{font-size:14px;font-weight:600;color:var(--ink-3)}
-.cat.bad{color:var(--merah)}
-.alat{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:14px 0 6px}
-.alat input{max-width:320px}
+#lagi{margin-top:16px}
 
-.bawah{position:fixed;left:0;right:0;bottom:0;z-index:9;background:#fff;border-top:1.5px solid var(--ink);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
-.bawah .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bawah{position:fixed;left:0;right:0;bottom:0;z-index:9;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(15,23,42,.08);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+.bawah .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .bawah p{margin-right:auto;font-weight:700}
 progress{width:100%;height:8px;accent-color:var(--hijau);order:3}
 .kabar{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:var(--ink);color:#fff;font-weight:600;padding:12px 18px;border-radius:12px;z-index:30}
 .kabar.bad{background:var(--merah)}
-dialog.yakin{margin:auto;border:0;border-radius:18px;padding:24px;width:min(420px,calc(100% - 32px))}
-dialog.yakin::backdrop{background:rgba(9,13,11,.6)}
-dialog.yakin p{margin:8px 0 20px;color:var(--ink-2)}
-dialog.yakin div{display:flex;gap:10px;justify-content:flex-end}
+dialog{margin:auto;border:0;border-radius:18px;padding:22px;width:min(400px,calc(100% - 32px));color:var(--ink)}
+dialog::backdrop{background:rgba(8,15,30,.6)}
+dialog p{margin:8px 0 18px;color:var(--ink-2)}
+dialog div{display:flex;gap:10px;justify-content:flex-end}
 </style>
 </head>
 <body>
 
 <main id="vMasuk" class="wrap" hidden>
   <form class="kotak masuk" id="fMasuk">
-    <img src="/oyen/oyen-dadah.svg" alt="" width="84" height="99">
+    <img src="/oyen/oyen-dadah.svg" alt="" width="76" height="89">
     <h1>Admin testi</h1>
-    <p>Khusus admin SinyalBalik.id.</p>
-    <label class="lb" for="pw">Password</label>
-    <div class="sandi"><input type="password" id="pw" autocomplete="current-password" required aria-describedby="eMasuk"><button type="button" id="lihatPw" aria-pressed="false">Lihat</button></div>
+    <label for="pw">Password</label>
+    <div class="sandi"><input type="password" id="pw" autocomplete="current-password" required aria-describedby="eMasuk"><button type="button" class="polos" id="lihatPw" aria-pressed="false">Lihat</button></div>
     <p class="galat" id="eMasuk" role="alert"></p>
-    <button class="btn btn-wa btn-block">Masuk</button>
+    <button class="btn hijau lebar">Masuk</button>
   </form>
 </main>
 
 <div id="vAdmin" hidden>
-  <div class="palang"><div class="wrap"><b>Admin testi</b><a href="/testimoni" target="_blank" rel="noopener">Lihat halaman testi</a><button type="button" id="keluar">Keluar</button></div></div>
+  <div class="palang"><div class="wrap"><b>Admin testi</b><a class="polos" href="/testimoni" target="_blank" rel="noopener">Lihat hasilnya</a><button type="button" class="polos" id="keluar">Keluar</button></div></div>
   <main class="wrap">
     <div class="angka">
       <div><b id="nBerhasil">0</b><span>iPhone berhasil</span></div>
       <div><b id="nTampil">0</b><span>testi tampil</span></div>
       <div><b id="nUmpet">0</b><span>diumpetin</span></div>
     </div>
-    <p class="ket">Angka "iPhone berhasil" ini yang muncul di landing page. Dihitung dari kolom "Jml iPhone" di testi yang tampil. Isi 0 kalau fotonya cuma bukti bayar.</p>
 
     <section class="kotak" aria-labelledby="hUp">
       <h2 id="hUp">Upload testi baru</h2>
-      <label class="jatuh" id="jatuh"><input type="file" id="berkas" class="sr" accept="image/*" multiple><b>Pilih foto</b><span class="ket">Bisa banyak sekaligus. Di komputer bisa juga ditarik ke sini atau Ctrl+V.</span></label>
-      <span class="ingat">Sebelum upload, pastiin IMEI, nomor HP, dan nama pelanggan udah disensor. Yang keupload bisa dilihat semua orang.</span>
-      <div class="sekaligus" id="sekaligus" hidden>
-        <h3>Isi semua sekaligus</h3>
-        <div><label class="lb" for="sTeks">Keterangan</label><input type="text" id="sTeks" maxlength="160" placeholder="Kosongin kalau mau beda-beda"></div>
-        <div><label class="lb" for="sTgl">Tanggal</label><input type="date" id="sTgl"></div>
-        <button type="button" class="btn btn-ghost kecil" id="terapkan">Terapkan ke semua</button>
-      </div>
-      <ul class="baris" id="draf"></ul>
+      <label class="jatuh" id="jatuh"><input type="file" id="berkas" class="sr" accept="image/*" multiple><b>Pilih foto</b><span class="ket">Bisa banyak sekaligus. 1 foto dihitung 1 iPhone berhasil.</span></label>
+      <p class="ingat">Sensor dulu nomor HP, nama, dan IMEI pelanggan. Yang keupload bisa dilihat semua orang.</p>
+      <ul class="foto" id="draf"></ul>
     </section>
 
     <section class="kotak" aria-labelledby="hAda">
-      <h2 id="hAda">Testi yang udah ada</h2>
-      <div class="alat"><input type="search" id="cari" placeholder="Cari keterangan" aria-label="Cari keterangan testi"><label class="cek"><input type="checkbox" id="pilihSemua">Pilih semua</label></div>
-      <ul class="baris" id="ada"></ul>
-      <button type="button" class="btn btn-ghost btn-block" id="lagi" hidden></button>
+      <div class="atas"><h2 id="hAda">Testi yang udah ada</h2><label class="cek"><input type="checkbox" id="pilihSemua">Pilih semua</label></div>
+      <ul class="foto" id="ada"></ul>
+      <button type="button" class="btn putih lebar" id="lagi" hidden></button>
     </section>
   </main>
 
-  <div class="bawah" id="bUp" hidden><div class="wrap"><p id="tUp"></p><button type="button" class="polos" id="batalUp">Batal</button><button type="button" class="btn btn-wa kecil" id="kirim"></button><progress id="prog" hidden></progress></div></div>
-  <div class="bawah" id="bPilih" hidden><div class="wrap"><p id="tPilih"></p><button type="button" class="polos" id="batalPilih">Batal</button><button type="button" class="btn btn-merah kecil" id="hapusPilih">Hapus</button></div></div>
+  <div class="bawah" id="bUp" hidden><div class="wrap"><p id="tUp"></p><button type="button" class="polos" id="batalUp">Batal</button><button type="button" class="btn hijau kecil" id="kirim"></button><progress id="prog" aria-label="Proses upload" hidden></progress></div></div>
+  <div class="bawah" id="bPilih" hidden><div class="wrap"><p id="tPilih"></p><button type="button" class="polos" id="batalPilih">Batal</button><button type="button" class="btn merah kecil" id="hapusPilih">Hapus</button></div></div>
 </div>
 
 <div class="kabar" id="kabar" role="status" hidden></div>
-<dialog class="yakin" id="yakin" aria-labelledby="yJudul"><h2 id="yJudul"></h2><p id="yIsi"></p><div><button type="button" class="btn btn-ghost kecil" value="">Gak jadi</button><button type="button" class="btn btn-merah kecil" value="ya">Hapus</button></div></dialog>
+<dialog id="yakin" aria-labelledby="yJudul"><h2 id="yJudul"></h2><p id="yIsi"></p><div><button type="button" class="btn putih kecil" value="">Gak jadi</button><button type="button" class="btn merah kecil" value="ya" id="yYa"></button></div></dialog>
 
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var hariIni = function () { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); };
-  var items = [], draf = [], pilih = new Set(), batas = 30, sibuk = false, no = 0;
+  var items = [], draf = [], pilih = new Set(), PER = 40, batas = PER, sibuk = false;
 
   function el(tag, attr, isi) {
     var e = document.createElement(tag);
@@ -150,13 +138,14 @@ dialog.yakin div{display:flex;gap:10px;justify-content:flex-end}
     [].concat(isi == null ? [] : isi).forEach(function (x) { e.append(x); });
     return e;
   }
+  function tombol(teks, kelas, f) { var b = el('button', { type: 'button', class: kelas }, teks); b.addEventListener('click', function () { f(b); }); return b; }
   var tKabar;
   function kabar(teks, buruk) {
     var k = $('kabar'); k.textContent = teks; k.classList.toggle('bad', !!buruk); k.hidden = false;
     clearTimeout(tKabar); tKabar = setTimeout(function () { k.hidden = true; }, buruk ? 7000 : 3500);
   }
-  function yakin(judul, isi) {
-    var d = $('yakin'); $('yJudul').textContent = judul; $('yIsi').textContent = isi;
+  function yakin(judul, isi, ya) {
+    var d = $('yakin'); $('yJudul').textContent = judul; $('yIsi').textContent = isi; $('yYa').textContent = ya;
     return new Promise(function (r) {
       d.onclick = function (e) { if (e.target.tagName === 'BUTTON') d.close(e.target.value); };
       d.onclose = function () { r(d.returnValue === 'ya'); };
@@ -170,7 +159,7 @@ dialog.yakin div{display:flex;gap:10px;justify-content:flex-end}
       r = await fetch('/api/admin?aksi=' + aksi, isi === undefined ? {} : { method: 'POST', body: isi instanceof Blob ? isi : JSON.stringify(isi) });
     } catch (e) { throw new Error('Gak nyambung ke server. Cek internet, terus coba lagi'); }
     var j = await r.json().catch(function () { return {}; });
-    if (r.status === 401 && aksi !== 'masuk') { tampilMasuk(draf.length ? 'Sesinya habis. Masuk lagi, foto yang dipilih masih ada.' : ''); }
+    if (r.status === 401 && aksi !== 'masuk') tampilMasuk(draf.length ? 'Sesinya habis. Masuk lagi, foto yang dipilih masih ada.' : '');
     if (!r.ok) throw new Error(j.error || 'Server lagi bermasalah (' + r.status + ')');
     return j;
   }
@@ -198,30 +187,11 @@ dialog.yakin div{display:flex;gap:10px;justify-content:flex-end}
     this.textContent = buka ? 'Tutup' : 'Lihat'; this.setAttribute('aria-pressed', buka);
   });
   $('keluar').addEventListener('click', async function () {
-    if (draf.length && !(await yakin('Keluar sekarang?', draf.length + ' foto yang belum diupload bakal hilang dari sini.'))) return;
+    if (draf.length && !(await yakin('Keluar sekarang?', draf.length + ' foto yang belum diupload bakal hilang dari sini.', 'Keluar'))) return;
     await api('keluar', {}).catch(function () {}); draf = []; location.reload();
   });
 
-  // ---- kolom isian yang dipakai draf & testi lama ----
-  function isian(t, ubah) {
-    var id = 'k' + (++no), hasil = [];
-    function kolom(nama, label, input) {
-      input.id = id + nama; input.value = t[nama];
-      input.addEventListener('input', function () { ubah(nama, nama === 'jumlah' ? Number(input.value) : input.value); });
-      hasil.push(el('div', null, [el('label', { class: 'lb', for: input.id }, label), input]));
-    }
-    kolom('teks', 'Keterangan', el('textarea', { rows: 2, maxlength: 160, placeholder: 'Contoh: IMEI dikirim 21.58, jam 22.02 udah nyala' }));
-    kolom('tanggal', 'Tanggal', el('input', { type: 'date', max: hariIni() }));
-    kolom('jumlah', 'Jml iPhone', el('input', { type: 'number', min: 0, max: 99, inputmode: 'numeric', title: 'Isi 0 kalau cuma bukti bayar, biar gak ikut dihitung' }));
-    return hasil;
-  }
-  function periksa(t) {
-    if (!Number.isInteger(t.jumlah) || t.jumlah < 0 || t.jumlah > 99) return 'Jumlah iPhone harus angka 0 sampai 99';
-    if (t.tanggal && t.tanggal > hariIni()) return 'Tanggalnya belum kejadian';
-    return '';
-  }
-
-  // ---- draf / bulk upload ----
+  // ---- upload ----
   async function sidik(file) {
     var h = new Uint8Array(await crypto.subtle.digest('SHA-256', await file.arrayBuffer()));
     return Array.from(h.slice(0, 8), function (b) { return b.toString(16).padStart(2, '0'); }).join('');
@@ -233,32 +203,28 @@ dialog.yakin div{display:flex;gap:10px;justify-content:flex-end}
     var dobel = 0;
     for (var f of files) {
       var hash = await sidik(f);
-      if (draf.some(function (d) { return d.hash === hash; })) { dobel++; continue; }
-      draf.push({ file: f, url: URL.createObjectURL(f), hash: hash, teks: '', tanggal: hariIni(), jumlah: 1, pernah: items.some(function (t) { return t.hash === hash; }), galat: '' });
+      if (draf.some(function (d) { return d.hash === hash; }) || items.some(function (t) { return t.hash === hash; })) { dobel++; continue; }
+      draf.push({ file: f, url: URL.createObjectURL(f), hash: hash, galat: '' });
     }
-    if (dobel) kabar(dobel + ' foto dobel dilewatin');
+    if (dobel) kabar(dobel + ' foto dilewatin, udah pernah dipilih atau diupload');
     gambarDraf();
   }
   function gambarDraf() {
     $('draf').replaceChildren.apply($('draf'), draf.map(function (d) {
-      var cat = el('p', { class: 'cat' + (d.galat || d.pernah ? ' bad' : '') }, d.galat || (d.pernah ? 'Foto ini udah pernah diupload' : ''));
-      cat.hidden = !cat.textContent;
-      var buang = el('button', { type: 'button', class: 'polos merah' }, 'Buang'); buang.disabled = sibuk;
-      buang.addEventListener('click', function () { URL.revokeObjectURL(d.url); draf.splice(draf.indexOf(d), 1); gambarDraf(); });
-      return el('li', null, [el('span', { class: 'gbr' }, el('img', { src: d.url, alt: 'Foto yang mau diupload' })),
-        el('div', { class: 'isi' }, isian(d, function (k, v) { d[k] = v; }).concat([cat, el('div', { class: 'aksi' }, buang)]))]);
+      var buang = tombol('Buang', 'polos hapus', function () { URL.revokeObjectURL(d.url); draf.splice(draf.indexOf(d), 1); gambarDraf(); });
+      buang.disabled = sibuk;
+      return el('li', null, [el('span', { class: 'gbr' }, el('img', { src: d.url, alt: 'Foto yang mau diupload' }))]
+        .concat(d.galat ? el('p', { class: 'cat bad' }, d.galat) : [], el('div', { class: 'aksi' }, buang)));
     }));
-    $('sekaligus').hidden = draf.length < 2;
-    if (!$('sTgl').value) $('sTgl').value = hariIni();
     $('bUp').hidden = !draf.length;
     $('tUp').textContent = draf.length + ' foto siap';
-    $('kirim').textContent = 'Upload ' + draf.length + ' testi';
+    $('kirim').textContent = 'Upload ' + draf.length + ' foto';
     bilahPilih();
   }
   async function kecilkan(file) {
     var g;
     try { g = await createImageBitmap(file, { imageOrientation: 'from-image' }); }
-    catch (e) { throw new Error('Format foto ini gak kebaca. Simpan jadi JPG atau screenshot ulang'); }
+    catch (e) { throw new Error('Foto ini gak kebaca. Simpan jadi JPG atau screenshot ulang'); }
     var s = Math.min(1, 1080 / g.width, 2800 / g.height), c = document.createElement('canvas');
     c.width = Math.round(g.width * s); c.height = Math.round(g.height * s);
     c.getContext('2d').drawImage(g, 0, 0, c.width, c.height); g.close();
@@ -268,12 +234,11 @@ dialog.yakin div{display:flex;gap:10px;justify-content:flex-end}
     return { b: b, w: c.width, h: c.height };
   }
   $('kirim').addEventListener('click', async function () {
-    var salah = draf.filter(function (d) { d.galat = periksa(d); return d.galat; });
-    if (salah.length) { gambarDraf(); return kabar(salah.length + ' foto isiannya perlu dibenerin', true); }
-    sibuk = true; var selesai = 0, kerja = draf.slice(), tombol = [$('kirim'), $('batalUp')];
-    tombol.forEach(function (b) { b.disabled = true; });
+    sibuk = true; var selesai = 0, kerja = draf.slice(), kunci = [$('kirim'), $('batalUp')];
+    kerja.forEach(function (d) { d.galat = ''; });
+    kunci.forEach(function (b) { b.disabled = true; });
     gambarDraf();
-    $('prog').hidden = false; $('prog').max = kerja.length; $('prog').value = 0;
+    $('prog').hidden = false; $('prog').max = kerja.length;
     var maju = function () { $('prog').value = selesai; $('tUp').textContent = 'Upload ' + selesai + ' dari ' + kerja.length; };
     maju();
     var sisa = kerja.slice();
@@ -288,7 +253,7 @@ dialog.yakin div{display:flex;gap:10px;justify-content:flex-end}
     try {
       for (var i = 0; i < siap.length; i += 200) {
         var bagian = siap.slice(i, i + 200);
-        await urutKirim(function () { return api('tambah', { items: bagian.map(function (d) { return { foto: d.foto, w: d.w, h: d.h, teks: d.teks, tanggal: d.tanggal, jumlah: d.jumlah, hash: d.hash }; }) }); });
+        await urutKirim(function () { return api('tambah', { items: bagian.map(function (d) { return { foto: d.foto, w: d.w, h: d.h, hash: d.hash }; }) }); });
         bagian.forEach(function (d) { URL.revokeObjectURL(d.url); draf.splice(draf.indexOf(d), 1); });
         masuk += bagian.length;
       }
@@ -296,17 +261,12 @@ dialog.yakin div{display:flex;gap:10px;justify-content:flex-end}
       if (draf.length) kabar(masuk + ' masuk, ' + draf.length + ' gagal. Cek yang masih ada di daftar', true);
       else kabar(masuk + ' testi udah tayang');
     } catch (x) { kabar(x.message, true); }
-    sibuk = false; $('prog').hidden = true; tombol.forEach(function (b) { b.disabled = false; });
+    sibuk = false; $('prog').hidden = true; kunci.forEach(function (b) { b.disabled = false; });
     gambar(); gambarDraf();
   });
   $('batalUp').addEventListener('click', async function () {
-    if (draf.length > 1 && !(await yakin('Buang ' + draf.length + ' foto ini?', 'Belum ada yang keupload. Foto aslinya di HP atau laptop tetap aman.'))) return;
+    if (draf.length > 1 && !(await yakin('Buang ' + draf.length + ' foto ini?', 'Belum ada yang keupload. Foto aslinya tetap aman di HP atau laptop.', 'Buang'))) return;
     draf.forEach(function (d) { URL.revokeObjectURL(d.url); }); draf = []; gambarDraf();
-  });
-  $('terapkan').addEventListener('click', function () {
-    var t = $('sTeks').value.trim(), g = $('sTgl').value;
-    draf.forEach(function (d) { if (t) d.teks = t; if (g) d.tanggal = g; });
-    gambarDraf(); kabar('Diterapkan ke ' + draf.length + ' foto');
   });
   $('berkas').addEventListener('change', function () { tambahFoto(this.files); this.value = ''; });
   addEventListener('paste', function (e) { if (!$('vAdmin').hidden && e.clipboardData.files.length) { e.preventDefault(); tambahFoto(e.clipboardData.files); } });
@@ -320,55 +280,43 @@ dialog.yakin div{display:flex;gap:10px;justify-content:flex-end}
   addEventListener('beforeunload', function (e) { if (draf.length) e.preventDefault(); });
 
   // ---- testi yang udah ada ----
-  function terpilih() { var q = $('cari').value.trim().toLowerCase(); return items.filter(function (t) { return !q || t.teks.toLowerCase().includes(q); }); }
   function gambar() {
     var tampil = items.filter(function (t) { return t.tampil; });
     $('nBerhasil').textContent = tampil.reduce(function (n, t) { return n + t.jumlah; }, 0).toLocaleString('id-ID');
     $('nTampil').textContent = tampil.length; $('nUmpet').textContent = items.length - tampil.length;
-    var cocok = terpilih();
-    $('ada').replaceChildren.apply($('ada'), cocok.length ? cocok.slice(0, batas).map(barisAda) : [el('p', { class: 'ket' }, items.length ? 'Gak ada testi yang cocok sama pencarian itu.' : 'Belum ada testi. Upload yang pertama di atas.')]);
-    $('lagi').hidden = cocok.length <= batas; $('lagi').textContent = 'Tampilkan lagi (sisa ' + (cocok.length - batas) + ')';
+    $('ada').replaceChildren.apply($('ada'), items.slice(0, batas).map(kartu));
+    $('lagi').hidden = items.length <= batas; $('lagi').textContent = 'Tampilkan lagi (sisa ' + (items.length - batas) + ')';
     bilahPilih();
   }
-  function barisAda(t) {
-    var baru = { teks: t.teks, tanggal: t.tanggal, jumlah: t.jumlah };
-    var simpan = el('button', { type: 'button', class: 'btn btn-wa kecil', hidden: '' }, 'Simpan');
-    var kol = isian(baru, function (k, v) { baru[k] = v; simpan.hidden = ['teks', 'tanggal', 'jumlah'].every(function (x) { return baru[x] === t[x]; }); });
-    async function ubah(isi, pesan, tombol) {
-      tombol.disabled = true;
-      try { var h = await urutKirim(function () { return api('ubah', Object.assign({ id: t.id }, isi)); }); Object.assign(t, h.item); kabar(pesan); gambar(); }
-      catch (x) { tombol.disabled = false; kabar(x.message, true); }
-    }
-    simpan.addEventListener('click', function () { var g = periksa(baru); if (g) return kabar(g, true); ubah(baru, 'Tersimpan', simpan); });
-    var umpet = el('button', { type: 'button', class: 'polos' }, t.tampil ? 'Umpetin' : 'Tampilin');
-    umpet.addEventListener('click', function () { ubah({ tampil: !t.tampil }, t.tampil ? 'Diumpetin dari website' : 'Tampil lagi di website', umpet); });
-    var hapus = el('button', { type: 'button', class: 'polos merah' }, 'Hapus');
-    hapus.addEventListener('click', function () { buangTesti([t.id]); });
-    var cb = el('input', { type: 'checkbox' }); cb.checked = pilih.has(t.id);
+  function kartu(t, i) {
+    var cb = el('input', { type: 'checkbox', 'aria-label': 'Pilih testi ' + (i + 1) }); cb.checked = pilih.has(t.id);
     cb.addEventListener('change', function () { cb.checked ? pilih.add(t.id) : pilih.delete(t.id); bilahPilih(); });
-    return el('li', { class: t.tampil ? null : 'umpet' }, [
-      el('a', { class: 'gbr', href: t.foto, target: '_blank', rel: 'noopener', 'aria-label': 'Buka foto ukuran penuh' }, el('img', { src: t.foto, alt: '', loading: 'lazy' })),
-      el('div', { class: 'isi' }, kol.concat([t.tampil ? '' : el('p', { class: 'cat' }, 'Lagi diumpetin, gak ikut dihitung'),
-        el('div', { class: 'aksi' }, [simpan, el('label', { class: 'cek' }, [cb, 'Pilih']), umpet, hapus])]))]);
+    var cat = !t.tampil ? 'Lagi diumpetin' : t.jumlah === 0 ? 'Bukti bayar, gak dihitung' : '';
+    return el('li', { class: t.tampil ? null : 'umpet' }, [el('label', { class: 'gbr' }, [el('img', { src: t.foto, alt: '', loading: 'lazy' }), cb])]
+      .concat(cat ? el('p', { class: 'cat' }, cat) : [], el('div', { class: 'aksi' }, [
+        tombol(t.tampil ? 'Umpetin' : 'Tampilin', 'polos', async function (b) {
+          b.disabled = true;
+          try { t.tampil = (await urutKirim(function () { return api('ubah', { id: t.id, tampil: !t.tampil }); })).item.tampil; kabar(t.tampil ? 'Tampil lagi di website' : 'Diumpetin dari website'); gambar(); }
+          catch (x) { b.disabled = false; kabar(x.message, true); }
+        }),
+        tombol('Hapus', 'polos hapus', function () { buangTesti([t.id]); })])));
   }
   function bilahPilih() {
     pilih.forEach(function (id) { if (!items.some(function (t) { return t.id === id; })) pilih.delete(id); });
-    var c = terpilih();
     $('bPilih').hidden = !pilih.size || !!draf.length;
     $('tPilih').textContent = pilih.size + ' testi dipilih';
-    $('pilihSemua').checked = c.length > 0 && c.every(function (t) { return pilih.has(t.id); });
+    $('pilihSemua').checked = items.length > 0 && pilih.size === items.length;
   }
   async function buangTesti(ids) {
     var n = ids.length;
-    if (!(await yakin(n > 1 ? 'Hapus ' + n + ' testi?' : 'Hapus testi ini?', 'Fotonya kehapus permanen dan angka di landing page ikut turun. Kalau cuma mau diumpetin, pakai "Umpetin".'))) return;
+    if (!(await yakin(n > 1 ? 'Hapus ' + n + ' testi?' : 'Hapus testi ini?', 'Fotonya kehapus permanen dan angka di website ikut turun. Kalau cuma mau disembunyiin, pakai "Umpetin".', 'Hapus'))) return;
     try { var h = await urutKirim(function () { return api('hapus', { ids: ids }); }); items = items.filter(function (t) { return !ids.includes(t.id); }); kabar(h.dihapus + ' testi dihapus'); gambar(); }
     catch (x) { kabar(x.message, true); }
   }
   $('hapusPilih').addEventListener('click', function () { buangTesti(Array.from(pilih)); });
   $('batalPilih').addEventListener('click', function () { pilih.clear(); gambar(); });
-  $('pilihSemua').addEventListener('change', function () { var on = this.checked; terpilih().forEach(function (t) { on ? pilih.add(t.id) : pilih.delete(t.id); }); gambar(); });
-  $('cari').addEventListener('input', function () { batas = 30; gambar(); });
-  $('lagi').addEventListener('click', function () { batas += 30; gambar(); });
+  $('pilihSemua').addEventListener('change', function () { pilih = new Set(this.checked ? items.map(function (t) { return t.id; }) : []); gambar(); });
+  $('lagi').addEventListener('click', function () { batas += PER; gambar(); });
 
   mulai();
 })();
