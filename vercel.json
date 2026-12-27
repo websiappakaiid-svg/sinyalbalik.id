@@ -1,5 +1,8 @@
 {
   "cleanUrls": true,
+  "regions": [
+    "sin1"
+  ],
   "redirects": [
     {
       "source": "/panduanreseller",
@@ -10,16 +13,6 @@
       "source": "/panduanreseller.html",
       "destination": "/",
       "permanent": true
-    },
-    {
-      "source": "/ceksebelumpushlpasli",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/ceksebelumpushlpasli.html",
-      "destination": "/",
-      "permanent": false
     }
   ],
   "headers": [
@@ -29,6 +22,15 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=2592000, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/font/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
         }
       ]
     },
@@ -47,6 +49,32 @@
         {
           "key": "X-Robots-Tag",
           "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/admin",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/ceksebelumpushlpasli",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
         }
       ]
     }

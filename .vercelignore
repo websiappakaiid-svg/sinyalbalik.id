@@ -1,0 +1,5 @@
+.data
+.env*
+dev.mjs
+*.py
+logo_b64.txt
