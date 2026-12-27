@@ -108,7 +108,7 @@ dialog div{display:flex;gap:10px;justify-content:flex-end}
 
     <section class="kotak" aria-labelledby="hUp">
       <h2 id="hUp">Upload testi baru</h2>
-      <label class="jatuh" id="jatuh"><input type="file" id="berkas" class="sr" accept="image/*" multiple><b>Pilih foto</b><span class="ket">Bisa banyak sekaligus. 1 foto dihitung 1 iPhone berhasil.</span></label>
+      <label class="jatuh" id="jatuh"><input type="file" id="berkas" class="sr" accept="image/*" multiple><b>Pilih foto</b><span class="ket">Bisa banyak sekaligus. 1 foto dihitung 1 iPhone berhasil. Watermark sinyalbalik.id nempel otomatis.</span></label>
       <p class="ingat">Sensor dulu nomor HP, nama, dan IMEI pelanggan. Yang keupload bisa dilihat semua orang.</p>
       <ul class="foto" id="draf"></ul>
     </section>
@@ -221,13 +221,31 @@ dialog div{display:flex;gap:10px;justify-content:flex-end}
     $('kirim').textContent = 'Upload ' + draf.length + ' foto';
     bilahPilih();
   }
+  // Watermark nempel permanen di foto sebelum dikirim: tulisan miring di seluruh foto + label di bawah
+  function capAir(x, w, h) {
+    var u = Math.min(w, h) / 720, huruf = 'px -apple-system,"Segoe UI",Roboto,Arial,sans-serif', cy = h - (h / w > 1.8 ? 107 : 46) * u;
+    x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.font = '700 ' + 27 * u + huruf; x.lineWidth = 2 * u;
+    x.fillStyle = 'rgba(255,255,255,.2)'; x.strokeStyle = 'rgba(0,0,0,.13)';
+    for (var b = 0, y = 40 * u; y < h + 60 * u; y += 125 * u, b++) for (var k = (b % 2 ? 0 : 150) * u; k < w + 150 * u; k += 300 * u) {
+      x.save(); x.translate(k, y); x.rotate(-.4); x.strokeText('sinyalbalik.id', 0, 0); x.fillText('sinyalbalik.id', 0, 0); x.restore();
+    }
+    var r = 29 * u, l = w / 2 - 184 * u, n = w / 2 + 184 * u;
+    x.beginPath(); x.arc(l + r, cy, r, Math.PI / 2, Math.PI * 1.5); x.arc(n - r, cy, r, -Math.PI / 2, Math.PI / 2); x.closePath();
+    x.fillStyle = 'rgba(11,27,58,.94)'; x.fill();
+    x.beginPath(); x.arc(l + 37 * u, cy, 16 * u, 0, Math.PI * 2); x.fillStyle = '#16a34a'; x.fill();
+    x.beginPath(); x.moveTo(l + 30 * u, cy); x.lineTo(l + 35 * u, cy + 6 * u); x.lineTo(l + 45 * u, cy - 6 * u);
+    x.strokeStyle = '#fff'; x.lineWidth = 3.5 * u; x.stroke();
+    x.textAlign = 'left'; x.fillStyle = '#fff'; x.font = '700 ' + 23 * u + huruf; x.fillText('sinyalbalik.id', l + 63 * u, cy);
+    x.textAlign = 'right'; x.fillStyle = '#a9c7ff'; x.font = '400 ' + 17 * u + huruf; x.fillText('testimoni asli', n - 26 * u, cy);
+  }
   async function kecilkan(file) {
     var g;
     try { g = await createImageBitmap(file, { imageOrientation: 'from-image' }); }
     catch (e) { throw new Error('Foto ini gak kebaca. Simpan jadi JPG atau screenshot ulang'); }
     var s = Math.min(1, 1080 / g.width, 2800 / g.height), c = document.createElement('canvas');
     c.width = Math.round(g.width * s); c.height = Math.round(g.height * s);
-    c.getContext('2d').drawImage(g, 0, 0, c.width, c.height); g.close();
+    var x = c.getContext('2d'); x.drawImage(g, 0, 0, c.width, c.height); g.close(); capAir(x, c.width, c.height);
     var jadi = function (tipe, q) { return new Promise(function (r) { c.toBlob(r, tipe, q); }); };
     var b = await jadi('image/webp', .82);
     if (!b || b.type !== 'image/webp') b = await jadi('image/jpeg', .85); // Safari lama belum bisa WebP

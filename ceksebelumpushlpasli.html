@@ -152,26 +152,29 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-
 .assure{list-style:none;display:grid;gap:8px;font-size:15px;color:var(--ink-2)}
 .assure li{display:flex;gap:8px;align-items:flex-start}
 .assure svg{color:var(--ok);margin-top:3px}
-.status-demo{background:var(--brand-dark);color:#fff;border-radius:22px;padding:22px;display:grid;gap:12px}
-/* phone simulation */
-.phone{background:#020817;border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:14px 16px 16px}
-.ph-bar{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.08)}
-.ph-op{flex:1;color:#fca5a5;transition:color .4s}
-.ph-sig{display:flex;align-items:flex-end;gap:2px;height:12px}
-.ph-sig i{width:3px;border-radius:1px;background:rgba(255,255,255,.22);transition:background .25s}
-.ph-sig i:nth-child(1){height:4px}.ph-sig i:nth-child(2){height:6px}.ph-sig i:nth-child(3){height:9px}.ph-sig i:nth-child(4){height:12px}
-.ph-net{font-size:12px;font-weight:700;min-width:18px;color:#86efac}
-.ph-body{display:grid;gap:8px;padding-top:12px}
-.ph-line{display:flex;align-items:center;gap:10px;font-size:14px;color:#94a3b8;transition:color .3s}
-.ph-line b{color:inherit}
-.ph-dot{width:16px;height:16px;border-radius:50%;border:2px solid #334155;flex:none;transition:all .3s;position:relative}
-.ph-line.done{color:#e2e8f0}
-.ph-line.done .ph-dot{background:#22c55e;border-color:#22c55e}
-.ph-line.done .ph-dot::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #052e16;border-width:0 2px 2px 0;transform:rotate(45deg)}
-.phone[data-state="5"] .ph-op{color:#fff}
-.phone[data-state="5"] .ph-sig i{background:#fff}
-.phone[data-state="4"] .ph-sig i:nth-child(1),.phone[data-state="4"] .ph-sig i:nth-child(2){background:#fff}
-.ph-cap{font-size:11.5px;color:#94a3b8;text-align:center}
+.status-demo{background:var(--wa);color:#fff;border-radius:22px;padding:16px 16px 0;overflow:hidden}
+.ph-cap{font-size:13px;color:#e6f4ec;text-align:center;margin-bottom:12px}
+/* layar iPhone */
+.hp{margin:0 auto;width:min(100%,350px);height:452px;background:#0a0d0c;border-radius:52px 52px 0 0;padding:12px 12px 0;box-shadow:0 0 0 2px #2c3632}
+.hp-layar{height:100%;border-radius:41px 41px 0 0;background:#13251b;overflow:hidden;position:relative;padding:0 12px}
+.hp-bar{display:flex;align-items:center;justify-content:space-between;height:54px;padding:4px 12px 0;font-weight:700}
+.hp-bar::before{content:"";position:absolute;left:50%;top:12px;width:92px;height:26px;margin-left:-46px;border-radius:20px;background:#000}
+.hp-op{max-width:84px;line-height:1.15;font-size:13px}
+.hp-kanan{display:flex;align-items:center;gap:7px}
+.hp-sinyal{display:flex;align-items:flex-end;gap:2.5px;height:13px}
+.hp-sinyal i{width:4px;border-radius:1.5px;background:rgba(255,255,255,.28)}
+.hp-sinyal i:nth-child(1){height:4px}.hp-sinyal i:nth-child(2){height:7px}.hp-sinyal i:nth-child(3){height:10px}.hp-sinyal i:nth-child(4){height:13px}
+.hp-net{min-width:20px;font-size:13px}
+.hp-tgl{text-align:center;font-weight:600;font-size:15px;margin-top:6px}
+.hp-jam{text-align:center;font-weight:700;font-size:70px;line-height:1;letter-spacing:-.04em;margin:6px 0 16px;font-variant-numeric:tabular-nums}
+.hp-notif{display:grid;gap:8px;list-style:none}
+.hp-notif li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center;background:#2b3d33;border-radius:16px;padding:8px 12px;font-size:13.5px;line-height:1.35;opacity:0;transform:translateY(14px);transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.3,1)}
+.hp-notif li.ada{opacity:1;transform:none}
+.hp-notif b{display:block;font-size:12.5px;color:#b9d3c4;font-weight:600}
+.hp-notif svg{width:34px;height:34px;border-radius:9px;background:#25d366;color:#fff;padding:7px}
+.hp[data-s="5"] .hp-sinyal i,.hp[data-s="4"] .hp-sinyal i:nth-child(-n+2){background:#fff}
+.hp[data-s="5"] .hp-op,.hp[data-s="5"] .hp-net{color:#7fe0a5}
+@media(max-width:350px){.hp{height:500px}.hp-bar{padding:4px 2px 0}.hp-op{max-width:58px;font-size:11px}.hp-notif li{font-size:12.5px}}
 
 /* live admin status */
 .live{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--ink-2);background:var(--bg-2);border:1px solid var(--line);border-radius:99px;padding:6px 12px;margin-bottom:14px}
@@ -189,10 +192,10 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-
 @media(hover:hover){.plan:hover,.card:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(15,23,42,.08)}}
 .btn:active,.chip:active{transform:scale(.97)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js :is(.step,.plan,.card,.type,.honest,.checker,.admin-box){opacity:1;transform:none}}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
-.facts div{background:rgba(255,255,255,.06);border-radius:10px;padding:10px 8px;text-align:center}
-.facts b{display:block;font-size:16px}
-.facts span{font-size:11.5px;color:#cbd5e1}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 -16px;padding:14px 16px 16px;position:relative;background:var(--wa-dark)}
+.facts div{text-align:center}
+.facts b{display:block;font-size:17px}
+.facts span{display:block;font-size:12.5px;line-height:1.35;color:#e6f4ec}
 
 /* steps */
 .steps{display:grid;gap:14px;margin-top:26px;counter-reset:s}
@@ -438,21 +441,24 @@ html,body{overflow-x:clip}
       </ul>
     </div>
 
-    <div class="status-demo" aria-label="Simulasi: sinyal iPhone dari Tidak Ada Layanan menjadi aktif">
-      <div class="phone" id="phone" data-state="0">
-        <div class="ph-bar">
-          <span class="ph-op" id="ph-op">Tidak Ada Layanan</span>
-          <span class="ph-sig" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-          <span class="ph-net" id="ph-net"></span>
-        </div>
-        <div class="ph-body">
-          <div class="ph-line" data-step="1"><span class="ph-dot"></span>IMEI 1 dikirim ke admin</div>
-          <div class="ph-line" data-step="2"><span class="ph-dot"></span>Admin cek: bisa diproses</div>
-          <div class="ph-line" data-step="3"><span class="ph-dot"></span>Status IMEI: <b>Roamer</b></div>
-          <div class="ph-line" data-step="4"><span class="ph-dot"></span>Mode Pesawat on → off</div>
+    <div class="status-demo">
+      <p class="ph-cap">Contoh prosesnya di HP kamu</p>
+      <div class="hp" id="phone" data-s="0" role="img" aria-label="Simulasi layar iPhone: dari Tidak Ada Layanan, chat admin masuk, sampai sinyal 5G muncul lagi">
+        <div class="hp-layar" aria-hidden="true">
+          <div class="hp-bar">
+            <span class="hp-op" id="ph-op">Tidak Ada Layanan</span>
+            <span class="hp-kanan"><span class="hp-sinyal"><i></i><i></i><i></i><i></i></span><span class="hp-net" id="ph-net"></span></span>
+          </div>
+          <p class="hp-tgl" id="ph-tgl">Senin, 28 Desember</p>
+          <p class="hp-jam" id="ph-jam">12.07</p>
+          <ul class="hp-notif">
+            <li data-step="1"><svg><use href="#i-wa"/></svg><div><b>Admin SinyalBalik</b>IMEI 1 masuk ya ka, saya cek dulu</div></li>
+            <li data-step="2"><svg><use href="#i-wa"/></svg><div><b>Admin SinyalBalik</b>Udah dicek ka, bisa diproses</div></li>
+            <li data-step="3"><svg><use href="#i-wa"/></svg><div><b>Admin SinyalBalik</b>Pembayaran masuk, saya proses ya</div></li>
+            <li data-step="4"><svg><use href="#i-wa"/></svg><div><b>Admin SinyalBalik</b>Beres ka, coba cek sinyalnya</div></li>
+          </ul>
         </div>
       </div>
-      <p class="ph-cap">Contoh prosesnya</p>
       <div class="facts">
         <div><b>&lt; 1 jam</b><span>proses normal</span></div>
         <div><b>Rp99rb</b><span>mulai dari</span></div>
@@ -832,32 +838,29 @@ html,body{overflow-x:clip}
   window.__adminStatus=adminStatus;
   liveStatus();setInterval(liveStatus,60000);
 
-  // Simulasi sinyal di hero
-  var ph=document.getElementById('phone');
-  if(ph){
-    var op=document.getElementById('ph-op'),net=document.getElementById('ph-net');
-    var ops=['Telkomsel','Indosat','XL','Tri','by.U'],oi=0;
-    var lines=ph.querySelectorAll('.ph-line');
-    function setState(s){
-      ph.setAttribute('data-state',s);
-      lines.forEach(function(l){l.classList.toggle('done',+l.getAttribute('data-step')<=s);});
-      if(s===0){op.textContent='Tidak Ada Layanan';net.textContent='';}
-      else if(s<4){op.textContent='Mencari…';net.textContent='';}
-      else if(s===4){op.textContent=ops[oi];net.textContent='';}
-      else{op.textContent=ops[oi];net.textContent='5G';}
-    }
-    if(reduce){setState(5);}
-    else{
-      var s=0;setState(0);
-      // Mulai setelah halaman selesai dimuat biar loading tetap ringan
-      window.addEventListener('load',function(){setTimeout(function(){
-        setInterval(function(){
-          s=s>=5?0:s+1;
-          if(s===0)oi=(oi+1)%ops.length;
-          setState(s);
-        },1300);
-      },1200);});
-    }
+  // Layar iPhone di hero: dari Tidak Ada Layanan, chat admin masuk, sampai 5G
+  var ph=document.getElementById('phone'),op=document.getElementById('ph-op'),net=document.getElementById('ph-net');
+  var ops=['Telkomsel','Indosat','XL','Tri','by.U'],oi=0,lines=ph.querySelectorAll('[data-step]');
+  var HARI=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],BULAN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  function jamHp(){
+    var d=new Date();
+    document.getElementById('ph-jam').textContent=('0'+d.getHours()).slice(-2)+'.'+('0'+d.getMinutes()).slice(-2);
+    document.getElementById('ph-tgl').textContent=HARI[d.getDay()]+', '+d.getDate()+' '+BULAN[d.getMonth()];
+  }
+  jamHp();setInterval(jamHp,30000);
+  function setState(s){
+    ph.setAttribute('data-s',s);
+    lines.forEach(function(l){l.classList.toggle('ada',+l.getAttribute('data-step')<=s);});
+    op.textContent=s===5?ops[oi]:s===4?'Mencari…':'Tidak Ada Layanan';
+    net.textContent=s===5?'5G':'';
+  }
+  if(reduce)setState(5);
+  else{
+    var LAMA=[1600,1700,1700,1700,1900,5200];
+    // Mulai setelah halaman selesai dimuat biar loading tetap ringan
+    window.addEventListener('load',function(){
+      (function maju(s){setState(s);setTimeout(function(){if(s===5)oi=(oi+1)%ops.length;maju(s===5?0:s+1);},LAMA[s]);})(0);
+    });
   }
 
   // Bar bawah: muncul setelah hero, ngumpet kalau harga/form/kontak/footer kelihatan
